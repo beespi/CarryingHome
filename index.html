@@ -17,20 +17,15 @@ body[data-s="4"]{--bg:#EBEBEB;--text:#252525;--mid:#545454;--line:#CFCFCF;color-
 /* The fade between sections */
 *,*::before,*::after{transition:background-color .8s ease,color .8s ease,border-color .8s ease}
 body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.75 var(--font)}
-header,main{max-width:44rem;margin:0 auto;padding:0 1.25rem}
-header{padding-top:3rem}
+header{max-width:72rem;margin:0 auto;padding:3rem 2rem 0}
+header p{max-width:42rem}
+main{max-width:56rem;margin:0 auto;padding:0 2rem}
+.journey-body{max-width:72rem;margin:0 auto;padding:0 2rem;display:grid;grid-template-columns:14rem minmax(0,52rem);gap:3rem;align-items:start}
+.journey-body main{max-width:none;margin:0;padding:0}
 h1{font:700 clamp(1.8rem,5.5vw,2.8rem)/1.15 var(--font);margin:0 0 1rem}
 h2{font:700 1.7rem/1.25 var(--font);margin:0}
 h3{font:700 1.25rem/1.3 var(--font);margin:0 0 .75rem}
 .dates{margin:.25rem 0 1.25rem}
-.route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative;margin:2.25rem 0 1rem}
-.route::before{content:"";position:absolute;top:8px;left:12.5%;right:12.5%;height:2px;background:var(--mid);z-index:0;pointer-events:none}
-.route button{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;background:none;border:0;cursor:pointer;text-align:center;padding:0 .3rem;font:inherit;color:var(--text)}
-.route button::before{content:"";display:block;width:18px;height:18px;flex:none;background:var(--bg);border:2px solid var(--mid);border-radius:50%;margin:0 0 .5rem}
-.route button[aria-selected=true]::before{background:var(--text);border-color:var(--text)}
-.route .t{display:block;font-weight:700;font-size:.9rem;line-height:1.3}
-.route .d{display:block;font-size:.8rem}
-.route button[aria-selected=true] .t{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 button:focus-visible,summary:focus-visible{outline:3px solid var(--text);outline-offset:3px}
 section{padding:1.5rem 0 4rem}
 .entry{margin-top:2.5rem;padding-top:1.5rem;border-top:2px solid var(--mid)}
@@ -46,9 +41,34 @@ cite{display:block;margin-top:.4rem;font-size:.85rem;font-style:normal}
 audio{width:100%;margin-top:.5rem}
 details{margin-top:.5rem}
 summary{cursor:pointer;font-size:.9rem}
-footer{max-width:44rem;margin:0 auto;padding:1.5rem 1.25rem 3rem;border-top:2px solid var(--line);font-size:.85rem}
+footer{max-width:72rem;margin:0 auto;padding:1.5rem 2rem 3rem;border-top:2px solid var(--line);font-size:.85rem}
+.route{position:sticky;top:2rem;align-self:start;display:flex;flex-direction:column;margin:1.5rem 0 0}
+.route button{position:relative;z-index:1;display:grid;grid-template-columns:18px 1fr;column-gap:.9rem;align-items:start;text-align:left;background:none;border:0;cursor:pointer;padding:0 0 1.75rem;font:inherit;color:var(--text)}
+.route button:last-child{padding-bottom:0}
+.route button::before{content:"";grid-column:1;grid-row:1 / span 2;width:18px;height:18px;background:var(--bg);border:2px solid var(--mid);border-radius:50%;position:relative;z-index:1}
+.route button::after{content:"";position:absolute;left:8px;top:9px;bottom:0;width:2px;background:var(--mid)}
+.route button:last-child::after{display:none}
+.route button[aria-selected=true]::before{background:var(--text);border-color:var(--text)}
+.route .t{grid-column:2;display:block;font-weight:700;font-size:.95rem;line-height:1.3}
+.route .d{grid-column:2;display:block;font-size:.85rem}
+.route button[aria-selected=true] .t{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.layout{display:grid;grid-template-columns:9rem minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;align-self:start;height:100vh;display:flex;flex-direction:column;gap:.25rem;padding:3rem 0 0 1rem;border-right:2px solid var(--mid)}
+.side button{background:none;border:0;border-left:3px solid transparent;color:var(--text);font:700 1.05rem var(--font);text-align:left;padding:.6rem .9rem;cursor:pointer}
+.side button[aria-selected=true]{border-left-color:var(--text)}
+.about{padding-top:3rem}
+@media(max-width:56rem){
+.journey-body{grid-template-columns:minmax(0,1fr);gap:0}
+.route{position:static;margin-bottom:1rem}
+}
+@media(max-width:36rem){
+.layout{grid-template-columns:minmax(0,1fr)}
+.side{position:static;height:auto;flex-direction:row;gap:1rem;padding:1rem 1.25rem 0;border-right:0;border-bottom:2px solid var(--mid)}
+.side button{border-left:0;border-bottom:3px solid transparent;padding:.4rem .25rem}
+.side button[aria-selected=true]{border-bottom-color:var(--text)}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none}}
-@media(max-width:34rem){.route .t{font-size:.75rem}.route .d{font-size:.7rem}h2{font-size:1.45rem}}
+@media(max-width:34rem){h2{font-size:1.45rem}}
 </style>
 </head>
 <body data-s="1">
@@ -60,16 +80,27 @@ HOW TO EDIT
 - Audio: upload an MP3 to the audio/ folder, then change the file name in src="".
 - Delete any piece you do not need (quote, audio, photo) from an entry.
 -->
+<div class="layout">
+<nav class="side" role="tablist" aria-orientation="vertical" aria-label="Pages">
+  <button role="tab" id="pt-journey" aria-controls="journey">Journey</button>
+  <button role="tab" id="pt-about" aria-controls="about">About</button>
+</nav>
+<div class="content">
+
+<!-- ============ JOURNEY PAGE (main page) ============ -->
+<div id="journey" role="tabpanel" aria-labelledby="pt-journey">
 <header>
   <h1>Project Title</h1>
   <p>Write a short introduction here: who this story is about, your research question, and what visitors will find in each part.</p>
-  <nav class="route" role="tablist" aria-label="Sections of the story">
+</header>
+
+<div class="journey-body">
+<nav class="route" role="tablist" aria-label="Sections of the story">
     <button role="tab" id="tab1" aria-controls="s1"><span class="t">Origins &amp; War</span><span class="d">1974–1979</span></button>
     <button role="tab" id="tab2" aria-controls="s2"><span class="t">Thailand &amp; Refugee</span><span class="d">1979–1984</span></button>
     <button role="tab" id="tab3" aria-controls="s3"><span class="t">United States Journey Begins</span><span class="d">1984–2001</span></button>
     <button role="tab" id="tab4" aria-controls="s4"><span class="t">Post Journey</span><span class="d">Today</span></button>
   </nav>
-</header>
 
 <main>
 <!-- ============ SECTION 1 ============ -->
@@ -169,31 +200,81 @@ HOW TO EDIT
   </article>
 </section>
 </main>
+</div>
+</div>
+
+<!-- ============ ABOUT PAGE ============ -->
+<div id="about" role="tabpanel" aria-labelledby="pt-about" hidden>
+<main>
+  <section class="about">
+    <h2>About This Project</h2>
+    <div class="photo" data-note="Photo goes here: images/about.jpg">
+      <img src="images/about.jpg" alt="Describe the photo" onload="this.classList.add('loaded')" onerror="this.remove()">
+    </div>
+    <p class="cap">Caption: who is in the photo, and when it was taken.</p>
+    <p>Write a short description here about why you made this project and what it means to you.</p>
+    <p>You can add more paragraphs by copying a line like this one.</p>
+  </section>
+</main>
+</div>
 
 <footer>
   Photos, recordings, and stories shared with permission. Add your name, course, and sources here.
 </footer>
+</div>
+</div>
 
 <script>
-const tabs=[...document.querySelectorAll('[role=tab]')];
+const tabs=[...document.querySelectorAll('.route [role=tab]')];
+const pages=[...document.querySelectorAll('.side [role=tab]')];
+let section='s1', page='journey';
+
+function paint(){document.body.dataset.s=page==='about'?'1':section.slice(1);}
+
+function showPage(id){
+  page=id;
+  pages.forEach(t=>{
+    const on=t.getAttribute('aria-controls')===id;
+    t.setAttribute('aria-selected',on);
+    t.tabIndex=on?0:-1;
+    document.getElementById(t.getAttribute('aria-controls')).hidden=!on;
+  });
+  paint();
+}
+
 function show(id){
-  document.body.dataset.s=id.slice(1);
+  section=id;
   tabs.forEach(t=>{
     const on=t.getAttribute('aria-controls')===id;
     t.setAttribute('aria-selected',on);
     t.tabIndex=on?0:-1;
     document.getElementById(t.getAttribute('aria-controls')).hidden=!on;
   });
+  paint();
 }
+
+function keys(list,i,e){
+  const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];
+  if(d){e.preventDefault();const n=list[(i+d+list.length)%list.length];n.focus();n.click();}
+}
+
 tabs.forEach((t,i)=>{
   t.addEventListener('click',()=>{const id=t.getAttribute('aria-controls');show(id);history.replaceState(null,'','#'+id);});
-  t.addEventListener('keydown',e=>{
-    const d={ArrowRight:1,ArrowLeft:-1}[e.key];
-    if(d){const n=tabs[(i+d+tabs.length)%tabs.length];n.focus();n.click();}
-  });
+  t.addEventListener('keydown',e=>keys(tabs,i,e));
 });
+pages.forEach((t,i)=>{
+  t.addEventListener('click',()=>{
+    const id=t.getAttribute('aria-controls');
+    showPage(id);
+    history.replaceState(null,'','#'+(id==='about'?'about':section));
+    window.scrollTo(0,0);
+  });
+  t.addEventListener('keydown',e=>keys(pages,i,e));
+});
+
 const start=location.hash.slice(1);
 show(tabs.some(t=>t.getAttribute('aria-controls')===start)?start:'s1');
+showPage(start==='about'?'about':'journey');
 </script>
 </body>
 </html>
