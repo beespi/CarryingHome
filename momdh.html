@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Title</title>
+<style>
+:root{--bg:#252525;--text:#CFCFCF;--mid:#7D7D7D;--line:#545454;
+--font:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+/* Colors for each section. --bg is the background, --text is the font color,
+   --mid is for lines and circle outlines, --line is for the photo placeholder boxes. */
+body[data-s="1"]{--bg:#0F0F0F;--text:#CFCFCF;--mid:#7D7D7D;--line:#545454;color-scheme:dark}
+body[data-s="2"]{--bg:#252525;--text:#CFCFCF;--mid:#7D7D7D;--line:#545454;color-scheme:dark}
+body[data-s="3"]{--bg:#BDBDBD;--text:#393939;--mid:#545454;--line:#A6A6A6;color-scheme:light}
+body[data-s="4"]{--bg:#EBEBEB;--text:#252525;--mid:#545454;--line:#CFCFCF;color-scheme:light}
+/* The fade between sections */
+*,*::before,*::after{transition:background-color .8s ease,color .8s ease,border-color .8s ease}
+body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.75 var(--font)}
+header,main{max-width:44rem;margin:0 auto;padding:0 1.25rem}
+header{padding-top:3rem}
+h1{font:700 clamp(1.8rem,5.5vw,2.8rem)/1.15 var(--font);margin:0 0 1rem}
+h2{font:700 1.7rem/1.25 var(--font);margin:0}
+h3{font:700 1.25rem/1.3 var(--font);margin:0 0 .75rem}
+.dates{margin:.25rem 0 1.25rem}
+.route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative;margin:2.25rem 0 1rem}
+.route::before{content:"";position:absolute;top:8px;left:12.5%;right:12.5%;height:2px;background:var(--mid);z-index:0;pointer-events:none}
+.route button{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;background:none;border:0;cursor:pointer;text-align:center;padding:0 .3rem;font:inherit;color:var(--text)}
+.route button::before{content:"";display:block;width:18px;height:18px;flex:none;background:var(--bg);border:2px solid var(--mid);border-radius:50%;margin:0 0 .5rem}
+.route button[aria-selected=true]::before{background:var(--text);border-color:var(--text)}
+.route .t{display:block;font-weight:700;font-size:.9rem;line-height:1.3}
+.route .d{display:block;font-size:.8rem}
+.route button[aria-selected=true] .t{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+section{padding:1.5rem 0 4rem}
+.entry{margin-top:2.5rem;padding-top:1.5rem;border-top:2px solid var(--mid)}
+.photo{position:relative;min-height:12rem;background:var(--line);display:grid;place-items:center;padding:1rem;text-align:center;font-size:.85rem}
+.photo::before{content:attr(data-note)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo:has(img.loaded){min-height:0;padding:0;display:block}
+.photo:has(img.loaded)::before{content:none}
+.photo img.loaded{position:static;height:auto}
+.cap{font-size:.85rem;margin:.5rem 0 1rem}
+blockquote{margin:1.5rem 0;padding-left:1.25rem;border-left:4px solid var(--mid);font-size:1.1rem}
+cite{display:block;margin-top:.4rem;font-size:.85rem;font-style:normal}
+audio{width:100%;margin-top:.5rem}
+details{margin-top:.5rem}
+summary{cursor:pointer;font-size:.9rem}
+footer{max-width:44rem;margin:0 auto;padding:1.5rem 1.25rem 3rem;border-top:2px solid var(--line);font-size:.85rem}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none}}
+@media(max-width:34rem){.route .t{font-size:.75rem}.route .d{font-size:.7rem}h2{font-size:1.45rem}}
+</style>
+</head>
+<body data-s="1">
+<!--
+HOW TO EDIT
+- Replace text inside tags. Keep the tags themselves.
+- To add an entry, copy a whole <article class="entry"> ... </article> block and paste it below another one.
+- Photos: upload to the images/ folder, then change the file name in src="" and data-note="". Always fill in alt="" to describe the photo.
+- Audio: upload an MP3 to the audio/ folder, then change the file name in src="".
+- Delete any piece you do not need (quote, audio, photo) from an entry.
+-->
+<header>
+  <h1>Project Title</h1>
+  <p>Write a short introduction here: who this story is about, your research question, and what visitors will find in each part.</p>
+  <nav class="route" role="tablist" aria-label="Sections of the story">
+    <button role="tab" id="tab1" aria-controls="s1"><span class="t">Origins &amp; War</span><span class="d">1974–1979</span></button>
+    <button role="tab" id="tab2" aria-controls="s2"><span class="t">Thailand &amp; Refugee</span><span class="d">1979–1984</span></button>
+    <button role="tab" id="tab3" aria-controls="s3"><span class="t">United States Journey Begins</span><span class="d">1984–2001</span></button>
+    <button role="tab" id="tab4" aria-controls="s4"><span class="t">Post Journey</span><span class="d">Today</span></button>
+  </nav>
+</header>
+
+<main>
+<!-- ============ SECTION 1 ============ -->
+<section id="s1" role="tabpanel" aria-labelledby="tab1">
+  <h2>Origins &amp; War</h2>
+  <p class="dates">1974–1979</p>
+  <p>Introduce this part of the story in a few sentences.</p>
+
+  <article class="entry">
+    <h3>Laos</h3>
+    <div class="photo" data-note="Photo goes here: images/laos-1.jpg">
+      <img src="images/laos-1.jpg" alt="Describe the photo for people who cannot see it" onload="this.classList.add('loaded')" onerror="this.remove()">
+    </div>
+    <p class="cap">Caption: who is in the photo, where, and when.</p>
+    <p>Your summary of this topic goes here.</p>
+    <blockquote>
+      “A quote from your mother goes here.”
+      <cite>Mom, interview on [date]</cite>
+    </blockquote>
+    <audio controls preload="none" src="audio/laos-1.mp3"></audio>
+    <details><summary>Read the transcript</summary><p>Type what is said in the recording here.</p></details>
+  </article>
+</section>
+
+<!-- ============ SECTION 2 ============ -->
+<section id="s2" role="tabpanel" aria-labelledby="tab2" hidden>
+  <h2>Thailand &amp; Refugee</h2>
+  <p class="dates">1979–1984</p>
+  <p>Introduce this part of the story in a few sentences.</p>
+
+  <article class="entry">
+    <h3>Map of the journey</h3>
+    <div class="photo" data-note="Map goes here: images/map-journey.jpg">
+      <img src="images/map-journey.jpg" alt="Map showing the route from Laos to Thailand" onload="this.classList.add('loaded')" onerror="this.remove()">
+    </div>
+    <p class="cap">Caption for the map.</p>
+  </article>
+
+  <article class="entry">
+    <h3>Thai language</h3>
+    <p>Summary goes here.</p>
+  </article>
+
+  <article class="entry">
+    <h3>Schooling</h3>
+    <div class="photo" data-note="Photo goes here: images/school-thailand.jpg">
+      <img src="images/school-thailand.jpg" alt="Describe the photo" onload="this.classList.add('loaded')" onerror="this.remove()">
+    </div>
+    <p>Summary goes here.</p>
+  </article>
+</section>
+
+<!-- ============ SECTION 3 ============ -->
+<section id="s3" role="tabpanel" aria-labelledby="tab3" hidden>
+  <h2>United States Journey Begins</h2>
+  <p class="dates">1984–2001</p>
+  <p>Introduce this part of the story in a few sentences.</p>
+
+  <article class="entry">
+    <h3>Sponsorship</h3>
+    <p>Summary goes here.</p>
+  </article>
+
+  <article class="entry">
+    <h3>Violin</h3>
+    <p>Summary goes here.</p>
+    <audio controls preload="none" src="audio/violin.mp3"></audio>
+  </article>
+
+  <article class="entry">
+    <h3>School</h3>
+    <p>Summary goes here.</p>
+  </article>
+
+  <article class="entry">
+    <h3>Marriage</h3>
+    <div class="photo" data-note="Photo goes here: images/marriage.jpg">
+      <img src="images/marriage.jpg" alt="Describe the photo" onload="this.classList.add('loaded')" onerror="this.remove()">
+    </div>
+    <p>Summary goes here.</p>
+  </article>
+</section>
+
+<!-- ============ SECTION 4 ============ -->
+<section id="s4" role="tabpanel" aria-labelledby="tab4" hidden>
+  <h2>Post Journey</h2>
+  <p class="dates">Today</p>
+  <p>Introduce this part of the story in a few sentences.</p>
+
+  <article class="entry">
+    <h3>Reflections</h3>
+    <p>Your reflections, and how this connects back to your research question.</p>
+    <blockquote>
+      “A closing quote from your mother goes here.”
+      <cite>Mom, interview on [date]</cite>
+    </blockquote>
+  </article>
+</section>
+</main>
+
+<footer>
+  Photos, recordings, and stories shared with permission. Add your name, course, and sources here.
+</footer>
+
+<script>
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function show(id){
+  document.body.dataset.s=id.slice(1);
+  tabs.forEach(t=>{
+    const on=t.getAttribute('aria-controls')===id;
+    t.setAttribute('aria-selected',on);
+    t.tabIndex=on?0:-1;
+    document.getElementById(t.getAttribute('aria-controls')).hidden=!on;
+  });
+}
+tabs.forEach((t,i)=>{
+  t.addEventListener('click',()=>{const id=t.getAttribute('aria-controls');show(id);history.replaceState(null,'','#'+id);});
+  t.addEventListener('keydown',e=>{
+    const d={ArrowRight:1,ArrowLeft:-1}[e.key];
+    if(d){const n=tabs[(i+d+tabs.length)%tabs.length];n.focus();n.click();}
+  });
+});
+const start=location.hash.slice(1);
+show(tabs.some(t=>t.getAttribute('aria-controls')===start)?start:'s1');
+</script>
+</body>
+</html>
