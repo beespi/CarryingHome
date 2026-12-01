@@ -56,7 +56,6 @@ footer{max-width:72rem;margin:0 auto;padding:1.5rem 2rem 3rem;border-top:2px sol
 .side{position:sticky;top:0;align-self:start;height:100vh;display:flex;flex-direction:column;gap:.25rem;padding:3rem 0 0 1rem;border-right:2px solid var(--mid)}
 .side button{background:none;border:0;border-left:3px solid transparent;color:var(--text);font:700 1.05rem var(--font);text-align:left;padding:.6rem .9rem;cursor:pointer}
 .side button[aria-selected=true]{border-left-color:var(--text)}
-.about{padding-top:3rem}
 @media(max-width:56rem){
 .journey-body{grid-template-columns:minmax(0,1fr);gap:0}
 .route{position:static;margin-bottom:1rem}
@@ -87,12 +86,14 @@ HOW TO EDIT
 </nav>
 <div class="content">
 
-<!-- ============ JOURNEY PAGE (main page) ============ -->
-<div id="journey" role="tabpanel" aria-labelledby="pt-journey">
+<!-- ============ TITLE (stays on every page) ============ -->
 <header>
   <h1>Project Title</h1>
   <p>Write a short introduction here: who this story is about, your research question, and what visitors will find in each part.</p>
 </header>
+
+<!-- ============ JOURNEY PAGE (main page) ============ -->
+<div id="journey" role="tabpanel" aria-labelledby="pt-journey">
 
 <div class="journey-body">
 <nav class="route" role="tablist" aria-label="Sections of the story">
