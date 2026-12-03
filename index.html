@@ -70,6 +70,11 @@ footer{max-width:72rem;margin:0 auto;padding:1.5rem 2rem 3rem;border-top:2px sol
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none}}
 @media(max-width:34rem){h2{font-size:1.45rem}}
 </style>
+<script>
+/* If a photo does not load, try the same name with a common file ending (.jpg, .png, ...). */
+const exts=['','.jpg','.jpeg','.png','.webp','.JPG','.JPEG','.PNG'];
+function nextExt(img){const i=+(img.dataset.i||0)+1;if(i<exts.length){img.dataset.i=i;img.src=img.dataset.base+exts[i];}else{img.remove();}}
+</script>
 </head>
 <body data-s="1">
 <!--
@@ -113,9 +118,9 @@ HOW TO EDIT
 
   <article class="entry">
     <h3>Background and story</h3>
-    <p>My mother was born in Xiangkhouang Province, a mountainous region in northeastern Laos. Although she was born there, her memories of childhood are limited. Much of what she remembers begins around 1979, when her family was preparing to flee the country. Before then, life revolved around family and agriculture. Her family depended on farming to make a living, tending to rice fields, chickens, and other livestock. Women also practiced needlework, creating pieces that could be sold to help support the household. Food was often scarce, and families relied heavily on one another to get by. Her earliest memories of home are not defined by events, but by the people and routines that surrounded her: working alongside family, learning from her mother, and growing up within a close-knit household.</p>
-    <div class="photo" data-note="Photo goes here: images/s1-xiangkhouang-province.jpg">
-      <img src="images/s1-xiangkhouang-province.jpg" alt="Photo of Xiangkhouang Province" onload="this.classList.add('loaded')" onerror="this.remove()">
+    <p>My mother, Blai Spicer, was born in Xiangkhouang Province, a mountainous region in northeastern Laos. Although she was born there, her memories of childhood are limited. Much of what she remembers begins around 1979, when her family was preparing to flee the country. Before then, life revolved around family and agriculture. Her family depended on farming to make a living, tending to rice fields, chickens, and other livestock. Women also practiced needlework, creating pieces that could be sold to help support the household. Food was often scarce, and families relied heavily on one another to get by. Her earliest memories of home are not defined by events, but by the people and routines that surrounded her: working alongside family, learning from her mother, and growing up within a close-knit household.</p>
+    <div class="photo" data-note="Photo goes here: images/province">
+      <img src="images/province" data-base="images/province" alt="Photo of Xiangkhouang Province" onload="this.classList.add('loaded')" onerror="nextExt(this)">
     </div>
     <p class="cap">Photo of Xiangkhouang Province.</p>
     <p>Her family had already been considering leaving Laos for some time. Relatives on both sides of her family had left years earlier, with some settling in Thailand and others moving to France. As the political and military situation grew increasingly dangerous, leaving became a possibility her parents could no longer ignore. Eventually, in 1979 or 1980, her family joined hundreds of others attempting to escape Laos and reach Thailand. She was approximately five and a half years old.</p>
@@ -130,10 +135,10 @@ HOW TO EDIT
   <article class="entry">
     <h3>Additional context: Family, culture, and the decision to leave</h3>
     <p>Although she remembers little about her early childhood, the traditions and responsibilities of her family shaped the environment she grew up in. Hmong was the language spoken at home, and family was central to everyday life. Her parents depended on relatives and other members of their community, particularly through agricultural work. These relationships would become especially important when her family eventually made the decision to leave.</p>
-    <div class="photo" data-note="Photo goes here: images/s1-farm-and-hannah.jpg">
-      <img src="images/s1-farm-and-hannah.jpg" alt="Photo of farm and hannah" onload="this.classList.add('loaded')" onerror="this.remove()">
+    <div class="photo" data-note="Photo goes here: images/hannahfarm">
+      <img src="images/hannahfarm" data-base="images/hannahfarm" alt="Photo of farm and hannah" onload="this.classList.add('loaded')" onerror="nextExt(this)">
     </div>
-    <p class="cap">Photo of farm and hannah.</p>
+    <p class="cap">Photo of her mother's current farm and one of her daughters.</p>
     <p>Her memories of Laos are also inseparable from the circumstances that forced her family to flee. At such a young age, she did not fully understand the political situation or what leaving her homeland would mean. She simply understood that her family needed to get somewhere safe. In many ways, the beginning of her journey was not a decision she made for herself, but one made by her parents to protect their children.</p>
   </article>
 </section>
@@ -152,8 +157,8 @@ HOW TO EDIT
     </div>
     <p class="cap">Photo of map of forest path.</p>
     <p>After traveling for one or two nights, they finally reached the Mekong River. Crossing was not as simple as finding a boat. People waiting along the river demanded payment, and families without enough money could be threatened or turned away. Her father borrowed money from relatives and other Hmong families to pay for their passage. Eventually, they crossed the river in a small, manually rowed boat and reached Thailand.</p>
-    <div class="photo" data-note="Photo goes here: images/s2-map-of-river.jpg">
-      <img src="images/s2-map-of-river.jpg" alt="Photo of map of river" onload="this.classList.add('loaded')" onerror="this.remove()">
+    <div class="photo" data-note="Photo goes here: images/mekongrivermap">
+      <img src="images/mekongrivermap" data-base="images/mekongrivermap" alt="Photo of map of river" onload="this.classList.add('loaded')" onerror="nextExt(this)">
     </div>
     <p class="cap">Photo of map of river.</p>
     <blockquote>
@@ -168,13 +173,13 @@ HOW TO EDIT
   <article class="entry">
     <h3>Additional context: Education and life in the refugee camp</h3>
     <p>School became an important part of her life in Thailand. Students were grouped by age, and she began learning a language she had never spoken before. She remembers the structure of the school day, from the morning flag ceremony to the few hours spent in the classroom. She also remembers the friendships she formed, especially playing with her cousins when they were together.</p>
-    <div class="photo" data-note="Photo goes here: images/s2-her-sponsorship-card.jpg">
-      <img src="images/s2-her-sponsorship-card.jpg" alt="Photo of her sponsorship card" onload="this.classList.add('loaded')" onerror="this.remove()">
+    <div class="photo" data-note="Photo goes here: images/childsponsorshipcard">
+      <img src="images/childsponsorshipcard" data-base="images/childsponsorshipcard" alt="Photo of her sponsorship card" onload="this.classList.add('loaded')" onerror="nextExt(this)">
     </div>
     <p class="cap">Photo of her sponsorship card.</p>
     <p>During this time, her family received assistance through a Christian sponsorship program. She was given a sponsorship identification card, which allowed her to receive monthly packages containing necessities such as clothing and food. Her family’s eventual opportunity to immigrate to the United States came through a connection between relatives in Thailand and a Presbyterian church in North Carolina.</p>
-    <div class="photo" data-note="Photo goes here: images/s2-the-church.jpg">
-      <img src="images/s2-the-church.jpg" alt="Photo of the church" onload="this.classList.add('loaded')" onerror="this.remove()">
+    <div class="photo" data-note="Photo goes here: images/church">
+      <img src="images/church" data-base="images/church" alt="Photo of the church" onload="this.classList.add('loaded')" onerror="nextExt(this)">
     </div>
     <p class="cap">Photo of the church.</p>
     <p>Through a series of letters and connections, her parents were put in contact with a church willing to sponsor their family: Sharon Presbyterian Church. A minister named Martha Jane Riddles helped organize the sponsorship, and members of the congregation agreed to take on responsibilities to help the family establish a life in America. Before leaving Thailand, the family had to complete paperwork and undergo a separate six-month resettlement preparation process. During that period, they received medical and dental care, vaccinations, and English lessons. After the six months were complete, they boarded an airplane that would eventually bring them to the United States.</p>
@@ -208,8 +213,8 @@ HOW TO EDIT
     </div>
     <p class="cap">Photo of violin.</p>
     <p>Her education also marked a period of personal growth. She attended Piedmont Middle School before transferring to Hawthorne Middle School, where she continued participating in orchestra. By eighth grade, she had become proficient in English and no longer needed specialized English classes. She remembers feeling particularly proud of reaching that milestone. She later attended South Mecklenburg High School before transferring to Olympic High School, where she completed the remainder of her high school education.</p>
-    <div class="photo" data-note="Photo goes here: images/s3-olympic-hs.jpg">
-      <img src="images/s3-olympic-hs.jpg" alt="Photo of olympic hs" onload="this.classList.add('loaded')" onerror="this.remove()">
+    <div class="photo" data-note="Photo goes here: images/highschool">
+      <img src="images/highschool" data-base="images/highschool" alt="Photo of olympic hs" onload="this.classList.add('loaded')" onerror="nextExt(this)">
     </div>
     <p class="cap">Photo of olympic hs.</p>
     <p>However, adjusting to American society was not always easy. She struggled with language barriers and sometimes felt isolated because she looked different from her classmates. She recalls being picked on because of her Asian appearance and often feeling like an outsider. Although she remained connected to her Hmong background through speaking the language at home and occasionally visiting Hmong churches with her family, she gradually found herself navigating two different cultural environments.</p>
@@ -227,8 +232,8 @@ HOW TO EDIT
   <article class="entry">
     <h3>Additional context: Education, career, and independence</h3>
     <p>As she grew older, education became one of the most important parts of her life. She attended St. Andrews Presbyterian College, where she majored in chemistry and initially planned to become a doctor. Her desire to pursue a career in healthcare came partly from the support she had received from the people around her. She wanted a profession that would allow her to help others in the same way people had helped her family.</p>
-    <div class="photo" data-note="Photo goes here: images/s3-st-andrews.jpg">
-      <img src="images/s3-st-andrews.jpg" alt="Photo of St. Andrews" onload="this.classList.add('loaded')" onerror="this.remove()">
+    <div class="photo" data-note="Photo goes here: images/standrewscollege">
+      <img src="images/standrewscollege" data-base="images/standrewscollege" alt="Photo of St. Andrews" onload="this.classList.add('loaded')" onerror="nextExt(this)">
     </div>
     <p class="cap">Photo of St. Andrews.</p>
     <p>During college, she participated in soccer, cross country, and track, and developed friendships and new interests. She also completed an internship at Scotland Memorial Hospital, where she shadowed healthcare professionals in several departments. Although she initially considered medical school, she eventually discovered the physician assistant profession. After shadowing a physician assistant for a year, she decided to pursue that path instead.</p>
@@ -263,8 +268,8 @@ HOW TO EDIT
   <article class="entry">
     <h3>Additional context: Cultural identity and the next generation</h3>
     <p>One of her biggest reflections involves the traditions she wishes she had passed down to her children. Although Hmong was the language she grew up speaking, she did not teach her children as much of it as she now wishes she had. None of her children became fluent, something she describes as one of her biggest regrets. She also wishes she had shared more of her cultural traditions and experiences so her children could better understand the life she had before coming to America.</p>
-    <div class="photo" data-note="Photo goes here: images/s4-children-in-hmong-culture.jpg">
-      <img src="images/s4-children-in-hmong-culture.jpg" alt="Photo of children in hmong culture outfits" onload="this.classList.add('loaded')" onerror="this.remove()">
+    <div class="photo" data-note="Photo goes here: images/hmongchildren">
+      <img src="images/hmongchildren" data-base="images/hmongchildren" alt="Photo of children in hmong culture outfits" onload="this.classList.add('loaded')" onerror="nextExt(this)">
     </div>
     <p class="cap">Photo of children in hmong culture outfits.</p>
     <p>She recognizes that raising children in a household with two cultural backgrounds can make it difficult to preserve both equally. Her children have inherited different parts of their parents' backgrounds, and she hopes they will eventually learn to appreciate and draw from both. Despite these challenges, she believes one of the most important values she has passed down is the importance of family. To her, family is something that remains present even through disagreements and difficult times.</p>
