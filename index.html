@@ -56,6 +56,7 @@ footer{max-width:72rem;margin:0 auto;padding:1.5rem 2rem 3rem;border-top:2px sol
 .side{position:sticky;top:0;align-self:start;height:100vh;display:flex;flex-direction:column;gap:.25rem;padding:3rem 0 0 1rem;border-right:2px solid var(--mid)}
 .side button{background:none;border:0;border-left:3px solid transparent;color:var(--text);font:700 1.05rem var(--font);text-align:left;padding:.6rem .9rem;cursor:pointer}
 .side button[aria-selected=true]{border-left-color:var(--text)}
+.tagline{font-size:1.2rem}
 @media(max-width:56rem){
 .journey-body{grid-template-columns:minmax(0,1fr);gap:0}
 .route{position:static;margin-bottom:1rem}
@@ -89,8 +90,7 @@ HOW TO EDIT
 <!-- ============ TITLE (stays on every page) ============ -->
 <header>
   <h1>Carrying Home</h1>
-  <p><i>Carrying Home</i> is a digital storytelling project documenting Blai Spicer's journey from Laos to the United States. Through personal narratives, historical context, and family memories, it explores the complexities of immigration, cultural identity, and belonging, examining how leaving one's homeland does not necessarily mean leaving behind the traditions, experiences, and sense of home that shaped them.
-</p>
+  <p><i>Carrying Home</i> is a digital storytelling project documenting Blai Spicer’s journey from Laos to the United States. Through personal narratives, historical context, and family memories, it explores the complexities of immigration, cultural identity, and belonging, examining how leaving one’s homeland does not necessarily mean leaving behind the traditions, experiences, and sense of home that shaped them.</p>
 </header>
 
 <!-- ============ JOURNEY PAGE (main page) ============ -->
@@ -109,21 +109,32 @@ HOW TO EDIT
 <section id="s1" role="tabpanel" aria-labelledby="tab1">
   <h2>Origins &amp; War</h2>
   <p class="dates">1974–1979</p>
-  <p>Introduce this part of the story in a few sentences.</p>
+  <p class="tagline">A childhood left behind</p>
 
   <article class="entry">
-    <h3>Laos</h3>
-    <div class="photo" data-note="Photo goes here: images/laos-1.jpg">
-      <img src="images/laos-1.jpg" alt="Describe the photo for people who cannot see it" onload="this.classList.add('loaded')" onerror="this.remove()">
+    <h3>Background and story</h3>
+    <p>My mother was born in Xiangkhouang Province, a mountainous region in northeastern Laos. Although she was born there, her memories of childhood are limited. Much of what she remembers begins around 1979, when her family was preparing to flee the country. Before then, life revolved around family and agriculture. Her family depended on farming to make a living, tending to rice fields, chickens, and other livestock. Women also practiced needlework, creating pieces that could be sold to help support the household. Food was often scarce, and families relied heavily on one another to get by. Her earliest memories of home are not defined by events, but by the people and routines that surrounded her: working alongside family, learning from her mother, and growing up within a close-knit household.</p>
+    <div class="photo" data-note="Photo goes here: images/s1-xiangkhouang-province.jpg">
+      <img src="images/s1-xiangkhouang-province.jpg" alt="Photo of Xiangkhouang Province" onload="this.classList.add('loaded')" onerror="this.remove()">
     </div>
-    <p class="cap">Caption: who is in the photo, where, and when.</p>
-    <p>Your summary of this topic goes here.</p>
+    <p class="cap">Photo of Xiangkhouang Province.</p>
+    <p>Her family had already been considering leaving Laos for some time. Relatives on both sides of her family had left years earlier, with some settling in Thailand and others moving to France. As the political and military situation grew increasingly dangerous, leaving became a possibility her parents could no longer ignore. Eventually, in 1979 or 1980, her family joined hundreds of others attempting to escape Laos and reach Thailand. She was approximately five and a half years old.</p>
     <blockquote>
-      “A quote from your mother goes here.”
-      <cite>Mom, interview on [date]</cite>
+      “A constant fear to my family. We were not the first group to leave. There were many other groups before.”
     </blockquote>
-    <audio controls preload="none" src="audio/laos-1.mp3"></audio>
-    <details><summary>Read the transcript</summary><p>Type what is said in the recording here.</p></details>
+    <blockquote>
+      “All I can remember is that we wanted to get away from the war. We wanted to get away from all this fighting. We wanted to be safe.”
+    </blockquote>
+  </article>
+
+  <article class="entry">
+    <h3>Additional context: Family, culture, and the decision to leave</h3>
+    <p>Although she remembers little about her early childhood, the traditions and responsibilities of her family shaped the environment she grew up in. Hmong was the language spoken at home, and family was central to everyday life. Her parents depended on relatives and other members of their community, particularly through agricultural work. These relationships would become especially important when her family eventually made the decision to leave.</p>
+    <div class="photo" data-note="Photo goes here: images/s1-farm-and-hannah.jpg">
+      <img src="images/s1-farm-and-hannah.jpg" alt="Photo of farm and hannah" onload="this.classList.add('loaded')" onerror="this.remove()">
+    </div>
+    <p class="cap">Photo of farm and hannah.</p>
+    <p>Her memories of Laos are also inseparable from the circumstances that forced her family to flee. At such a young age, she did not fully understand the political situation or what leaving her homeland would mean. She simply understood that her family needed to get somewhere safe. In many ways, the beginning of her journey was not a decision she made for herself, but one made by her parents to protect their children.</p>
   </article>
 </section>
 
@@ -131,58 +142,103 @@ HOW TO EDIT
 <section id="s2" role="tabpanel" aria-labelledby="tab2" hidden>
   <h2>Thailand &amp; Refugee</h2>
   <p class="dates">1979–1984</p>
-  <p>Introduce this part of the story in a few sentences.</p>
+  <p class="tagline">Between leaving and beginning again</p>
 
   <article class="entry">
-    <h3>Map of the journey</h3>
-    <div class="photo" data-note="Map goes here: images/map-journey.jpg">
-      <img src="images/map-journey.jpg" alt="Map showing the route from Laos to Thailand" onload="this.classList.add('loaded')" onerror="this.remove()">
+    <h3>Background and story</h3>
+    <p>Leaving Laos was a dangerous journey. During the night, my mother’s family joined a group of several hundred people making their way toward the Mekong River, which separates Laos and Thailand. Her father was one of the group’s leaders and walked at the front, guiding everyone toward the river. My mother stayed with her mother in the middle of the group. The journey required everyone to follow the exact footsteps of the person ahead of them because the paths were dangerous and could contain landmines. At one point, the group was warned that Vietnamese soldiers were approaching, forcing everyone to scatter and hide in the surrounding forest. During the confusion, my mother became separated from her mother. Her father eventually returned to search for her and managed to reunite her with the rest of the family.</p>
+    <div class="photo" data-note="Photo goes here: images/s2-map-of-forest-path.jpg">
+      <img src="images/s2-map-of-forest-path.jpg" alt="Photo of map of forest path" onload="this.classList.add('loaded')" onerror="this.remove()">
     </div>
-    <p class="cap">Caption for the map.</p>
+    <p class="cap">Photo of map of forest path.</p>
+    <p>After traveling for one or two nights, they finally reached the Mekong River. Crossing was not as simple as finding a boat. People waiting along the river demanded payment, and families without enough money could be threatened or turned away. Her father borrowed money from relatives and other Hmong families to pay for their passage. Eventually, they crossed the river in a small, manually rowed boat and reached Thailand.</p>
+    <div class="photo" data-note="Photo goes here: images/s2-map-of-river.jpg">
+      <img src="images/s2-map-of-river.jpg" alt="Photo of map of river" onload="this.classList.add('loaded')" onerror="this.remove()">
+    </div>
+    <p class="cap">Photo of map of river.</p>
+    <blockquote>
+      “We got in the boat and they took us. It was a small boat with no engine. It was no fancy boat. It was just a tiny row boat that you row and they get you across.”
+    </blockquote>
+    <p>Once in Thailand, her family was taken to a refugee camp, where they received basic necessities such as clothing, food, and water. Life in the camp was modest. Their shelter had dirt floors, bamboo walls, and roofs made from overlapping bamboo leaves. The sleeping area had a metal roof, while the cooking area was covered with leaves. Despite the difficult conditions, the camp provided an opportunity for her to continue her education. Her parents registered her for school, where she learned to read, write, and speak Thai. She remembers receiving pencils and notebooks for the first time, making friends, and attending morning assemblies where students lined up to salute the Thai flag and sing the national anthem.</p>
+    <blockquote>
+      “I didn’t have all the knowledge I had now. I didn’t think about it. I was just going with my family and you would just go with everybody.”
+    </blockquote>
   </article>
 
   <article class="entry">
-    <h3>Thai language</h3>
-    <p>Summary goes here.</p>
-  </article>
-
-  <article class="entry">
-    <h3>Schooling</h3>
-    <div class="photo" data-note="Photo goes here: images/school-thailand.jpg">
-      <img src="images/school-thailand.jpg" alt="Describe the photo" onload="this.classList.add('loaded')" onerror="this.remove()">
+    <h3>Additional context: Education and life in the refugee camp</h3>
+    <p>School became an important part of her life in Thailand. Students were grouped by age, and she began learning a language she had never spoken before. She remembers the structure of the school day, from the morning flag ceremony to the few hours spent in the classroom. She also remembers the friendships she formed, especially playing with her cousins when they were together.</p>
+    <div class="photo" data-note="Photo goes here: images/s2-her-sponsorship-card.jpg">
+      <img src="images/s2-her-sponsorship-card.jpg" alt="Photo of her sponsorship card" onload="this.classList.add('loaded')" onerror="this.remove()">
     </div>
-    <p>Summary goes here.</p>
+    <p class="cap">Photo of her sponsorship card.</p>
+    <p>During this time, her family received assistance through a Christian sponsorship program. She was given a sponsorship identification card, which allowed her to receive monthly packages containing necessities such as clothing and food. Her family’s eventual opportunity to immigrate to the United States came through a connection between relatives in Thailand and a Presbyterian church in North Carolina.</p>
+    <div class="photo" data-note="Photo goes here: images/s2-the-church.jpg">
+      <img src="images/s2-the-church.jpg" alt="Photo of the church" onload="this.classList.add('loaded')" onerror="this.remove()">
+    </div>
+    <p class="cap">Photo of the church.</p>
+    <p>Through a series of letters and connections, her parents were put in contact with a church willing to sponsor their family: Sharon Presbyterian Church. A minister named Martha Jane Riddles helped organize the sponsorship, and members of the congregation agreed to take on responsibilities to help the family establish a life in America. Before leaving Thailand, the family had to complete paperwork and undergo a separate six-month resettlement preparation process. During that period, they received medical and dental care, vaccinations, and English lessons. After the six months were complete, they boarded an airplane that would eventually bring them to the United States.</p>
   </article>
 </section>
 
 <!-- ============ SECTION 3 ============ -->
 <section id="s3" role="tabpanel" aria-labelledby="tab3" hidden>
   <h2>United States Journey Begins</h2>
-  <p class="dates">1984–2001</p>
-  <p>Introduce this part of the story in a few sentences.</p>
+  <p class="dates">September 11, 1984–2001</p>
+  <p class="tagline">Building a new life in America</p>
 
   <article class="entry">
-    <h3>Sponsorship</h3>
-    <p>Summary goes here.</p>
+    <h3>Background and story</h3>
+    <p>On September 11, 1984, my mother arrived in the United States through Charlotte, North Carolina. She was around ten years old. At the airport, relatives were waiting to welcome the family, and they were taken to their new home in Charlotte. Their first apartment was provided through the support of the sponsoring church, which also helped cover necessities such as food and transportation while the family adjusted. Different members of the congregation took on different responsibilities to help them become established. One woman in particular, Judy, made a lasting impression on my mother. An elementary school teacher, Judy visited their home every day after school to help my mother and her brother learn English and complete their homework.</p>
+    <p>Her first impressions of America were overwhelming. After growing up in a rural environment and spending years in a refugee camp, she was amazed by the cars, large buildings, and airplanes. Even everyday necessities were unfamiliar. Having reliable access to food, clean water, indoor bathrooms, and showers was a significant change from what she had experienced before. She remembers being especially surprised by the variety of food available in America, compared to the limited meals her family had eaten in Laos and Thailand.</p>
+    <p>Starting school brought a new set of challenges. At ten years old, she entered fifth grade at Collins-Woods Elementary School, where she attended English as a Second Language classes. Learning English was difficult, especially writing and understanding slang, but she gradually became more comfortable. She was particularly strong in mathematics and was able to attend regular math classes alongside other students. As she progressed through middle and high school, she became increasingly involved in academics and extracurricular activities.</p>
+    <blockquote>
+      “Overwhelming, you see cars everywhere… What amazes me the most is the big airplanes and cars… Lots of buildings where they aren’t made of bamboo, they’re made of stone. It was overwhelming, but it was like a ‘wow, I didn’t know this existed.’”
+    </blockquote>
+    <blockquote>
+      “You actually had food to eat! A variety of foods and not just rice and chicken… They had so many varieties of fruit and it’s in a place that you can go and everything is there.”
+    </blockquote>
   </article>
 
   <article class="entry">
-    <h3>Violin</h3>
-    <p>Summary goes here.</p>
-    <audio controls preload="none" src="audio/violin.mp3"></audio>
-  </article>
-
-  <article class="entry">
-    <h3>School</h3>
-    <p>Summary goes here.</p>
-  </article>
-
-  <article class="entry">
-    <h3>Marriage</h3>
-    <div class="photo" data-note="Photo goes here: images/marriage.jpg">
-      <img src="images/marriage.jpg" alt="Describe the photo" onload="this.classList.add('loaded')" onerror="this.remove()">
+    <h3>Additional context: Finding opportunities through education and music</h3>
+    <p>One of the most influential opportunities my mother found in America was music. Through the church community, she was introduced to a violin teacher who helped provide her with a small violin. She began playing in fifth grade and continued developing her skills in sixth grade. With encouragement from Judy, she eventually auditioned for the Charlotte Youth Symphony and received a scholarship that helped pay for private violin lessons. Music became an important part of her daily routine, and she practiced for one or two hours after school. She continued playing in the youth symphony throughout high school, eventually stopping when she went to college.</p>
+    <div class="photo" data-note="Photo goes here: images/s3-violin.jpg">
+      <img src="images/s3-violin.jpg" alt="Photo of violin" onload="this.classList.add('loaded')" onerror="this.remove()">
     </div>
-    <p>Summary goes here.</p>
+    <p class="cap">Photo of violin.</p>
+    <p>Her education also marked a period of personal growth. She attended Piedmont Middle School before transferring to Hawthorne Middle School, where she continued participating in orchestra. By eighth grade, she had become proficient in English and no longer needed specialized English classes. She remembers feeling particularly proud of reaching that milestone. She later attended South Mecklenburg High School before transferring to Olympic High School, where she completed the remainder of her high school education.</p>
+    <div class="photo" data-note="Photo goes here: images/s3-olympic-hs.jpg">
+      <img src="images/s3-olympic-hs.jpg" alt="Photo of olympic hs" onload="this.classList.add('loaded')" onerror="this.remove()">
+    </div>
+    <p class="cap">Photo of olympic hs.</p>
+    <p>However, adjusting to American society was not always easy. She struggled with language barriers and sometimes felt isolated because she looked different from her classmates. She recalls being picked on because of her Asian appearance and often feeling like an outsider. Although she remained connected to her Hmong background through speaking the language at home and occasionally visiting Hmong churches with her family, she gradually found herself navigating two different cultural environments.</p>
+    <blockquote>
+      “Music became an outlet. I would practice every day: one or two hours when I get home from school.”
+    </blockquote>
+    <blockquote>
+      “After middle school, I didn’t see any people like me ever again at school—it was just her. ‘It was just me.’”
+    </blockquote>
+    <blockquote>
+      “I always feel like I’m an outsider. It’s hard to make friends… I’ve always felt out of place. I always felt like I didn’t have a home—home meaning a country I belonged to. Therefore, I call America my home.”
+    </blockquote>
+  </article>
+
+  <article class="entry">
+    <h3>Additional context: Education, career, and independence</h3>
+    <p>As she grew older, education became one of the most important parts of her life. She attended St. Andrews Presbyterian College, where she majored in chemistry and initially planned to become a doctor. Her desire to pursue a career in healthcare came partly from the support she had received from the people around her. She wanted a profession that would allow her to help others in the same way people had helped her family.</p>
+    <div class="photo" data-note="Photo goes here: images/s3-st-andrews.jpg">
+      <img src="images/s3-st-andrews.jpg" alt="Photo of St. Andrews" onload="this.classList.add('loaded')" onerror="this.remove()">
+    </div>
+    <p class="cap">Photo of St. Andrews.</p>
+    <p>During college, she participated in soccer, cross country, and track, and developed friendships and new interests. She also completed an internship at Scotland Memorial Hospital, where she shadowed healthcare professionals in several departments. Although she initially considered medical school, she eventually discovered the physician assistant profession. After shadowing a physician assistant for a year, she decided to pursue that path instead.</p>
+    <blockquote>
+      “Because all my life I had been helped by the people at my church, and I wanted a career where I can help other people.”
+    </blockquote>
+    <p>Her journey toward independence also included working while she was still in high school. She found a job as a cashier at Kmart and regularly traveled to and from work on her own. These experiences reflected the determination she had developed throughout her life: learning new skills, taking advantage of opportunities, and working toward a future she could build for herself.</p>
+    <blockquote>
+      “More than I can count. It’s what you want to do. There are countless opportunities. If you want something, you can go and learn and do it.”
+    </blockquote>
   </article>
 </section>
 
@@ -190,15 +246,57 @@ HOW TO EDIT
 <section id="s4" role="tabpanel" aria-labelledby="tab4" hidden>
   <h2>Post Journey</h2>
   <p class="dates">Today</p>
-  <p>Introduce this part of the story in a few sentences.</p>
+  <p class="tagline">What it means to carry home</p>
 
   <article class="entry">
-    <h3>Reflections</h3>
-    <p>Your reflections, and how this connects back to your research question.</p>
+    <h3>Background and story</h3>
+    <p>Looking back on her journey, my mother recognizes how much her life has changed since leaving Laos. She is grateful for the opportunities she found in America, the education she received, and the ability to provide for her family. She graduated from college, became a physician assistant, and built a career that allows her to care for others. Today, she considers America her home. She became a United States citizen in 1996, and her understanding of home has gradually become less about the country where she was born and more about the people and security she has found along the way.</p>
+    <p>However, becoming American did not mean that she stopped being Hmong. Her cultural identity remains connected to the language she learned as a child, the foods she grew up eating, and the traditions that continue within her family. She still looks forward to Hmong New Year celebrations, particularly the familiar foods she associates with her childhood. Although she wishes she had done more to pass down certain traditions, especially the Hmong language, she continues to value the culture that shaped her.</p>
     <blockquote>
-      “A closing quote from your mother goes here.”
-      <cite>Mom, interview on [date]</cite>
+      “I don’t consider it home anymore. That is where I am from. I consider America my home. I became a US citizen in 1996.”
     </blockquote>
+    <blockquote>
+      “Home is where I feel safe. The freedom to speak, to go somewhere and not have to worry about looking behind me to see if someone is trying to hurt or kill me. It is so much safer here. Home is where your family is and where you feel safe.”
+    </blockquote>
+  </article>
+
+  <article class="entry">
+    <h3>Additional context: Cultural identity and the next generation</h3>
+    <p>One of her biggest reflections involves the traditions she wishes she had passed down to her children. Although Hmong was the language she grew up speaking, she did not teach her children as much of it as she now wishes she had. None of her children became fluent, something she describes as one of her biggest regrets. She also wishes she had shared more of her cultural traditions and experiences so her children could better understand the life she had before coming to America.</p>
+    <div class="photo" data-note="Photo goes here: images/s4-children-in-hmong-culture.jpg">
+      <img src="images/s4-children-in-hmong-culture.jpg" alt="Photo of children in hmong culture outfits" onload="this.classList.add('loaded')" onerror="this.remove()">
+    </div>
+    <p class="cap">Photo of children in hmong culture outfits.</p>
+    <p>She recognizes that raising children in a household with two cultural backgrounds can make it difficult to preserve both equally. Her children have inherited different parts of their parents' backgrounds, and she hopes they will eventually learn to appreciate and draw from both. Despite these challenges, she believes one of the most important values she has passed down is the importance of family. To her, family is something that remains present even through disagreements and difficult times.</p>
+    <p>Her experiences also influenced the expectations she has for her children. Having grown up with limited resources and worked hard to reach the life she has today, she places a strong emphasis on education and independence. She wants her children to recognize the opportunities available to them and understand the effort it took for her to create those opportunities.</p>
+    <blockquote>
+      “I will always be Hmong. The language I learn is still there even if I don’t speak it every day. The food I was exposed to as a kid, I still like them and I like the taste of them.”
+    </blockquote>
+    <blockquote>
+      “Family will always be there. Even if you have arguments and disagreements, it will still be there for you.”
+    </blockquote>
+    <blockquote>
+      “Yes. I wish they had understood where I come from. I came from a very poor country and family background. I worked very hard to accomplish where I am today, and I think my children do not appreciate that.”
+    </blockquote>
+  </article>
+
+  <article class="entry">
+    <h3>Additional context: Gratitude and carrying home</h3>
+    <p>Although she may not consider Laos her home anymore, she has never forgotten where she came from. She remembers the people who helped her family along the way, especially the members of the church who welcomed them and helped her and her brother learn English. Their kindness became part of the foundation on which she built her new life. Even though some of those people and their families are no longer here, she continues to remember what they did for her.</p>
+    <p>For my mother, carrying home is not necessarily about returning to the place where she was born. It is about recognizing the experiences, language, traditions, and people that have shaped her. Her identity has evolved throughout her life, but her connection to her Hmong heritage remains. She carries that connection wherever she goes, regardless of how much her surroundings or beliefs may change.</p>
+    <blockquote>
+      “I am grateful that I am here now. But I will never forget where I come from. And that always leaves me with gratitude for the people that have helped me to be the person I am today.”
+    </blockquote>
+    <blockquote>
+      “That I am always going to be a Hmong person myself. Wherever I go, it is going to be on my skin, my face, and in the way I talk. There is always going to be Hmong in me even if my beliefs may be different.”
+    </blockquote>
+    <blockquote>
+      “Just knowing where I come from and striving to be better is what matters.”
+    </blockquote>
+    <div class="photo" data-note="Photo goes here: images/s4-her-with-her-siblings.jpg">
+      <img src="images/s4-her-with-her-siblings.jpg" alt="Photo of her with her siblings in hmong culture outfits" onload="this.classList.add('loaded')" onerror="this.remove()">
+    </div>
+    <p class="cap">Photo of her with her siblings in hmong culture outfits.</p>
   </article>
 </section>
 </main>
